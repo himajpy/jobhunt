@@ -1,34 +1,35 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <meta name="theme-color" content="#f7f4ff">
 
     <title>A small request | Sude</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap"
           rel="stylesheet">
 
-    <style>
+    <!-- Import Three.js -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
 
-        /* ------------------------------
-           GENERAL DESIGN
-        ------------------------------ */
+    <style>
 
         :root {
             --ink: #29253b;
             --muted: #77718a;
             --purple: #7865d8;
-            --pink: #f4b9d0;
-            --paper: #ffffff;
         }
 
         * {
@@ -38,26 +39,17 @@
         body {
             margin: 0;
             min-height: 100vh;
+            padding: 28px;
 
             display: grid;
             place-items: center;
-
-            padding: 28px;
 
             color: var(--ink);
             font-family: "DM Sans", sans-serif;
 
             background:
-                radial-gradient(
-                    circle at 12% 15%,
-                    #fce7f0 0,
-                    transparent 28%
-                ),
-                radial-gradient(
-                    circle at 88% 82%,
-                    #e7e3ff 0,
-                    transparent 30%
-                ),
+                radial-gradient(circle at 12% 15%, #fce7f0 0, transparent 28%),
+                radial-gradient(circle at 88% 82%, #e7e3ff 0, transparent 30%),
                 #f7f4ff;
         }
 
@@ -66,198 +58,87 @@
             text-align: center;
         }
 
-
-        /* ------------------------------
-           HEADINGS AND TEXT
-        ------------------------------ */
-
         .eyebrow {
             color: var(--purple);
-
-            font-size: 0.76rem;
+            font-size: .76rem;
             font-weight: 700;
-
-            letter-spacing: 0.16em;
+            letter-spacing: .16em;
             text-transform: uppercase;
         }
 
         h1 {
             margin: 12px 0 10px;
-
-            font: 900 clamp(2.2rem, 7vw, 4.4rem)/1.04
-                  "Nunito", sans-serif;
-
-            letter-spacing: -0.045em;
+            font: 900 clamp(2.2rem, 7vw, 4.4rem)/1.04 "Nunito", sans-serif;
+            letter-spacing: -.045em;
         }
 
         .intro {
             max-width: 510px;
-
             margin: 0 auto;
-
             color: var(--muted);
-
             line-height: 1.7;
             font-size: 1.02rem;
         }
 
+        /* 3D CHARACTER */
 
-        /* ------------------------------
-           MASCOT
-        ------------------------------ */
-
-        .mascot-container {
-            width: min(300px, 75vw);
-
-            margin: 10px auto 25px;
-
-            display: flex;
-            justify-content: center;
-        }
-
-        .mascot {
-            display: block;
-
+        .character-container {
             width: 100%;
-            height: auto;
-
-            object-fit: contain;
-
-            transform-origin: center bottom;
-
-            animation: gentle-begging 3s ease-in-out infinite;
-
-            filter: drop-shadow(
-                0 12px 15px rgba(0, 0, 0, 0.08)
-            );
-        }
-
-        @keyframes gentle-begging {
-
-            0%, 100% {
-                transform: translateY(0) rotate(-1deg);
-            }
-
-            50% {
-                transform: translateY(-8px) rotate(1deg);
-            }
-
-        }
-
-
-        /* ------------------------------
-           SPARKLES
-        ------------------------------ */
-
-        .decorations {
+            height: 430px;
+            max-width: 500px;
+            margin: 12px auto 5px;
             position: relative;
-            height: 0;
-            pointer-events: none;
         }
 
-        .sparkle {
-            position: absolute;
-
-            color: #b69eea;
-            font-size: 25px;
-
-            animation: twinkle 2s ease-in-out infinite;
+        #character-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
 
-        .sparkle.one {
-            top: -210px;
-            left: 15%;
+        .character-hint {
+            color: #9892a8;
+            font-size: .78rem;
+            margin: -5px 0 20px;
         }
 
-        .sparkle.two {
-            top: -160px;
-            right: 13%;
-            animation-delay: 0.6s;
-        }
-
-        .sparkle.three {
-            top: -40px;
-            left: 20%;
-            animation-delay: 1s;
-        }
-
-        @keyframes twinkle {
-
-            0%, 100% {
-                opacity: 0.4;
-                transform: scale(0.8);
-            }
-
-            50% {
-                opacity: 1;
-                transform: scale(1.2);
-            }
-
-        }
-
-
-        /* ------------------------------
-           MAIN CARD
-        ------------------------------ */
+        /* MAIN CARD */
 
         .card {
-            background: rgba(255, 255, 255, 0.82);
-
+            background: rgba(255,255,255,.82);
             border: 1px solid #e9e4f5;
             border-radius: 28px;
-
-            padding: clamp(24px, 5vw, 42px);
-
+            padding: clamp(24px,5vw,42px);
             box-shadow: 0 20px 60px #493d7612;
-
             backdrop-filter: blur(8px);
         }
 
         .question {
             margin: 8px 0 22px;
-
-            font: 800 clamp(1.35rem, 4vw, 1.8rem)/1.25
-                  "Nunito", sans-serif;
+            font: 800 clamp(1.35rem,4vw,1.8rem)/1.25 "Nunito",sans-serif;
         }
-
-
-        /* ------------------------------
-           BUTTONS
-        ------------------------------ */
 
         .actions {
             display: flex;
-
             justify-content: center;
             gap: 12px;
-
             flex-wrap: wrap;
         }
 
         button,
         .download {
-
             border: 0;
             border-radius: 999px;
-
             padding: 14px 25px;
-
-            font: 700 1rem "DM Sans", sans-serif;
-
+            font: 700 1rem "DM Sans",sans-serif;
             cursor: pointer;
-
-            transition:
-                transform 0.18s,
-                box-shadow 0.18s;
-
+            transition: transform .18s, box-shadow .18s;
             text-decoration: none;
         }
 
         button:hover,
         .download:hover {
-
             transform: translateY(-2px);
-
             box-shadow: 0 8px 18px #44366b20;
         }
 
@@ -278,22 +159,12 @@
             background: #f0edf8;
         }
 
-
-        /* ------------------------------
-           RESPONSE
-        ------------------------------ */
-
         .response {
-
             display: none;
-
             margin: 22px auto 0;
-
             max-width: 470px;
-
             line-height: 1.65;
-
-            animation: appear 0.4s ease both;
+            animation: appear .4s ease both;
         }
 
         .response.show {
@@ -301,56 +172,36 @@
         }
 
         .download {
-
             display: inline-flex;
-
             align-items: center;
             gap: 9px;
-
             margin-top: 14px;
         }
 
-        @keyframes appear {
+        .small {
+            margin-top: 26px;
+            color: #9892a8;
+            font-size: .78rem;
+        }
 
+        @keyframes appear {
             from {
                 opacity: 0;
                 transform: translateY(8px);
             }
-
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
-
         }
 
-
-        /* ------------------------------
-           FOOTER
-        ------------------------------ */
-
-        .small {
-
-            margin-top: 26px;
-
-            color: #9892a8;
-
-            font-size: 0.78rem;
-        }
-
-
-        /* ------------------------------
-           MOBILE RESPONSIVENESS
-        ------------------------------ */
-
-        @media (max-width: 480px) {
-
+        @media(max-width: 480px) {
             body {
                 padding: 18px;
             }
 
-            .mascot-container {
-                width: min(270px, 80vw);
+            .character-container {
+                height: 350px;
             }
 
             .actions {
@@ -360,206 +211,648 @@
             button {
                 width: 100%;
             }
-
         }
 
-
-        /* ------------------------------
-           ACCESSIBILITY
-        ------------------------------ */
-
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before,
-            *::after {
-
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
                 animation: none !important;
                 transition: none !important;
-
-                scroll-behavior: auto !important;
             }
-
         }
 
     </style>
-
 </head>
-
 
 <body>
 
-    <main class="page">
+<main class="page">
 
+    <div class="eyebrow">A little introduction</div>
 
-        <!-- INTRODUCTION -->
+    <h1>Hello, recruiting team.</h1>
 
-        <div class="eyebrow">
-            A little introduction
-        </div>
+    <p class="intro">
+        I know your inbox is busy, so I made this tiny page
+        to introduce myself in a slightly different way.
+    </p>
 
-        <h1>
-            Hello, recruiting team.
-        </h1>
+    <!-- THREE.JS CHARACTER -->
+    <div class="character-container">
+        <canvas id="character-canvas"></canvas>
+    </div>
 
-        <p class="intro">
-            I know your inbox is busy, so I made this tiny page
-            to introduce myself in a slightly different way.
+    <p class="character-hint">
+        A little hope goes a long way.
+    </p>
+
+    <!-- QUESTION CARD -->
+    <section class="card">
+
+        <div class="eyebrow">A small request</div>
+
+        <p class="question">
+            Would you give me the opportunity
+            to work with your team?
         </p>
 
+        <div class="actions">
 
-        <!-- CHARACTER -->
+            <button class="yes" id="yesButton">
+                Yes, let's talk!
+            </button>
 
-        <div class="decorations" aria-hidden="true">
-
-            <span class="sparkle one">✦</span>
-            <span class="sparkle two">✧</span>
-            <span class="sparkle three">✦</span>
-
-        </div>
-
-        <div class="mascot-container">
-
-            <img
-                src="./assets/mascot.webp"
-                alt="A little character kneeling and asking for an opportunity"
-                class="mascot"
-            >
+            <button class="maybe" id="maybeButton">
+                Tell me more first
+            </button>
 
         </div>
 
+        <div class="response" id="response" aria-live="polite">
 
-        <!-- MAIN QUESTION -->
-
-        <section class="card">
-
-            <div class="eyebrow">
-                A small request
-            </div>
-
-            <p class="question">
-                Would you give me the opportunity
-                to work with your team?
+            <p id="responseText">
+                Thank you for considering my application.
+                I would be delighted to tell you more about
+                what I can bring to your team.
             </p>
 
+            <a class="download" href="./cv.pdf" download>
+                ↓ Download my CV
+            </a>
 
-            <!-- BUTTONS -->
+        </div>
 
-            <div class="actions" id="actions">
+    </section>
 
-                <button
-                    class="yes"
-                    id="yesButton"
-                    type="button"
-                >
-                    Yes, let's talk!
-                </button>
+    <p class="small">
+        Thoughtfully made, with a little courage
+        and a lot of enthusiasm.
+    </p>
 
-                <button
-                    class="maybe"
-                    id="maybeButton"
-                    type="button"
-                >
-                    Tell me more first
-                </button>
-
-            </div>
+</main>
 
 
-            <!-- RESPONSE -->
+<!-- THREE.JS AND CHARACTER ANIMATION -->
 
-            <div
-                class="response"
-                id="response"
-                aria-live="polite"
-            >
+<script type="module">
 
-                <p id="responseText">
-
-                    Thank you for considering my application.
-                    I would be delighted to tell you more about
-                    what I can bring to your team.
-
-                </p>
-
-                <a
-                    class="download"
-                    href="./cv.pdf"
-                    download
-                >
-                    ↓ Download my CV
-                </a>
-
-            </div>
-
-        </section>
+import * as THREE from "three";
 
 
-        <!-- FOOTER -->
+/* --------------------------------
+   SCENE SETUP
+-------------------------------- */
 
-        <p class="small">
-            Thoughtfully made, with a little courage
-            and a lot of enthusiasm.
-        </p>
+const canvas = document.getElementById("character-canvas");
 
+const scene = new THREE.Scene();
 
-    </main>
+const camera = new THREE.PerspectiveCamera(
+    35,
+    1,
+    0.1,
+    100
+);
 
-
-    <!-- JAVASCRIPT -->
-
-    <script>
-
-        const response =
-            document.getElementById("response");
-
-        const responseText =
-            document.getElementById("responseText");
+camera.position.set(0, 2.1, 8);
+camera.lookAt(0, 1.65, 0);
 
 
-        // YES BUTTON
+const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    alpha: true
+});
 
-        document
-            .getElementById("yesButton")
-            .addEventListener("click", () => {
+renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+);
 
-                responseText.textContent =
-                    "Thank you for considering my application. " +
-                    "I would be delighted to tell you more about " +
-                    "what I can bring to your team.";
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-                response.classList.add("show");
-
-                response.scrollIntoView({
-                    behavior: "smooth",
-                    block: "nearest"
-                });
-
-            });
+renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 
-        // TELL ME MORE BUTTON
+/* --------------------------------
+   LIGHTING
+-------------------------------- */
 
-        document
-            .getElementById("maybeButton")
-            .addEventListener("click", () => {
+const ambientLight = new THREE.HemisphereLight(
+    0xffffff,
+    0xd8c5ef,
+    2
+);
 
-                responseText.textContent =
-                    "Of course! I would love the chance to show you " +
-                    "my experience, curiosity and motivation. " +
-                    "My CV is just below.";
+scene.add(ambientLight);
 
-                response.classList.add("show");
 
-                response.scrollIntoView({
-                    behavior: "smooth",
-                    block: "nearest"
-                });
+const mainLight = new THREE.DirectionalLight(
+    0xffffff,
+    3
+);
 
-            });
+mainLight.position.set(-3, 6, 5);
+mainLight.castShadow = true;
 
-    </script>
+scene.add(mainLight);
+
+
+const fillLight = new THREE.PointLight(
+    0xffd6ed,
+    25,
+    12
+);
+
+fillLight.position.set(3, 3, 3);
+
+scene.add(fillLight);
+
+
+/* --------------------------------
+   MATERIALS
+-------------------------------- */
+
+function material(color, roughness = 0.8) {
+
+    return new THREE.MeshStandardMaterial({
+        color,
+        roughness,
+        metalness: 0
+    });
+
+}
+
+const white = material("#fffaf5");
+const skin = material("#ffd0b5");
+const brown = material("#603c32");
+const lavender = material("#b9a1d7");
+const dark = material("#30283a");
+const green = material("#79c85d");
+const shoeWhite = material("#ffffff");
+const black = material("#17131d");
+
+
+/* --------------------------------
+   HELPER: ROUNDED SHAPES
+-------------------------------- */
+
+function sphere(parent, name, position, scale, mat) {
+
+    const geometry = new THREE.SphereGeometry(
+        1,
+        40,
+        32
+    );
+
+    const mesh = new THREE.Mesh(geometry, mat);
+
+    mesh.name = name;
+
+    mesh.position.set(...position);
+    mesh.scale.set(...scale);
+
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+
+    parent.add(mesh);
+
+    return mesh;
+
+}
+
+
+/* --------------------------------
+   CHARACTER GROUP
+-------------------------------- */
+
+const character = new THREE.Group();
+
+scene.add(character);
+
+
+/* --------------------------------
+   BACKPACK
+-------------------------------- */
+
+sphere(
+    character,
+    "backpack",
+    [-0.58, 1.3, -0.28],
+    [0.43, 0.58, 0.28],
+    green
+);
+
+// Backpack side detail
+sphere(
+    character,
+    "backpack-side",
+    [-0.82, 1.3, 0],
+    [0.12, 0.4, 0.2],
+    green
+);
+
+
+/* --------------------------------
+   KNEELING LEGS
+-------------------------------- */
+
+// Left folded leg
+sphere(
+    character,
+    "left-leg",
+    [-0.3, 0.48, 0.08],
+    [0.34, 0.27, 0.56],
+    dark
+);
+
+// Right folded leg
+sphere(
+    character,
+    "right-leg",
+    [0.3, 0.48, 0.08],
+    [0.34, 0.27, 0.56],
+    dark
+);
+
+// Left shoe
+sphere(
+    character,
+    "left-shoe",
+    [-0.48, 0.32, 0.47],
+    [0.25, 0.17, 0.33],
+    shoeWhite
+);
+
+// Right shoe
+sphere(
+    character,
+    "right-shoe",
+    [0.48, 0.32, 0.47],
+    [0.25, 0.17, 0.33],
+    shoeWhite
+);
+
+
+/* --------------------------------
+   HOODIE BODY
+-------------------------------- */
+
+sphere(
+    character,
+    "hoodie",
+    [0, 1.25, 0],
+    [0.57, 0.72, 0.4],
+    lavender
+);
+
+
+/* --------------------------------
+   HEAD AND WHITE HOOD
+-------------------------------- */
+
+// White hood behind face
+sphere(
+    character,
+    "white-hood",
+    [0, 2.35, -0.04],
+    [0.76, 0.83, 0.48],
+    white
+);
+
+// Face
+sphere(
+    character,
+    "face",
+    [0, 2.34, 0.38],
+    [0.56, 0.61, 0.18],
+    skin
+);
+
+// Hood bumps
+sphere(
+    character,
+    "hood-left",
+    [-0.52, 2.95, -0.02],
+    [0.19, 0.31, 0.2],
+    white
+);
+
+sphere(
+    character,
+    "hood-right",
+    [0.52, 2.95, -0.02],
+    [0.19, 0.31, 0.2],
+    white
+);
+
+
+/* --------------------------------
+   HAIR
+-------------------------------- */
+
+// Hair on top
+sphere(
+    character,
+    "hair-top",
+    [0, 2.82, 0.2],
+    [0.55, 0.2, 0.25],
+    brown
+);
+
+// Ponytail
+sphere(
+    character,
+    "ponytail",
+    [-0.68, 2.65, -0.12],
+    [0.31, 0.4, 0.28],
+    brown
+);
+
+// Front hair strands
+sphere(
+    character,
+    "hair-strand",
+    [-0.32, 2.63, 0.52],
+    [0.12, 0.32, 0.08],
+    brown
+);
+
+
+/* --------------------------------
+   EYES
+-------------------------------- */
+
+const leftEye = sphere(
+    character,
+    "left-eye",
+    [-0.22, 2.43, 0.55],
+    [0.09, 0.12, 0.055],
+    black
+);
+
+const rightEye = sphere(
+    character,
+    "right-eye",
+    [0.22, 2.43, 0.55],
+    [0.09, 0.12, 0.055],
+    black
+);
+
+// Eye highlights
+sphere(
+    character,
+    "left-eye-highlight",
+    [-0.245, 2.48, 0.60],
+    [0.032, 0.04, 0.018],
+    shoeWhite
+);
+
+sphere(
+    character,
+    "right-eye-highlight",
+    [0.195, 2.48, 0.60],
+    [0.032, 0.04, 0.018],
+    shoeWhite
+);
+
+
+/* --------------------------------
+   BLUSH
+-------------------------------- */
+
+const blush = material("#f39b9e");
+
+sphere(
+    character,
+    "left-blush",
+    [-0.39, 2.23, 0.53],
+    [0.12, 0.065, 0.025],
+    blush
+);
+
+sphere(
+    character,
+    "right-blush",
+    [0.39, 2.23, 0.53],
+    [0.12, 0.065, 0.025],
+    blush
+);
+
+
+/* --------------------------------
+   MOUTH
+-------------------------------- */
+
+sphere(
+    character,
+    "mouth",
+    [0, 2.17, 0.565],
+    [0.09, 0.045, 0.025],
+    brown
+);
+
+
+/* --------------------------------
+   ANIMATED HANDS AND ARMS
+-------------------------------- */
+
+// This group moves independently.
+// It controls the hands and sleeves.
+
+const handMotion = new THREE.Group();
+
+handMotion.position.set(0, 1.75, 0.35);
+
+character.add(handMotion);
+
+
+// Left sleeve
+const leftSleeve = sphere(
+    handMotion,
+    "left-sleeve",
+    [-0.25, -0.12, 0],
+    [0.2, 0.38, 0.19],
+    lavender
+);
+
+leftSleeve.rotation.z = -0.35;
+
+
+// Right sleeve
+const rightSleeve = sphere(
+    handMotion,
+    "right-sleeve",
+    [0.25, -0.12, 0],
+    [0.2, 0.38, 0.19],
+    lavender
+);
+
+rightSleeve.rotation.z = 0.35;
+
+
+// Left hand
+sphere(
+    handMotion,
+    "left-hand",
+    [-0.075, 0.12, 0.17],
+    [0.14, 0.17, 0.13],
+    skin
+);
+
+// Right hand
+sphere(
+    handMotion,
+    "right-hand",
+    [0.075, 0.12, 0.17],
+    [0.14, 0.17, 0.13],
+    skin
+);
+
+
+/* --------------------------------
+   FLOOR SHADOW
+-------------------------------- */
+
+const shadowGeometry = new THREE.CircleGeometry(
+    0.85,
+    64
+);
+
+const shadowMaterial = new THREE.MeshBasicMaterial({
+    color: 0xc9b5dc,
+    transparent: true,
+    opacity: 0.45
+});
+
+const shadow = new THREE.Mesh(
+    shadowGeometry,
+    shadowMaterial
+);
+
+shadow.rotation.x = -Math.PI / 2;
+shadow.position.y = 0.08;
+
+shadow.scale.set(1.2, 0.65, 1);
+
+scene.add(shadow);
+
+
+/* --------------------------------
+   RESIZE
+-------------------------------- */
+
+function resize() {
+
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+
+    if (!width || !height) return;
+
+    renderer.setSize(width, height, false);
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+
+}
+
+window.addEventListener("resize", resize);
+
+resize();
+
+
+/* --------------------------------
+   ANIMATION
+-------------------------------- */
+
+const clock = new THREE.Clock();
+
+function animate() {
+
+    requestAnimationFrame(animate);
+
+    const time = clock.getElapsedTime();
+
+
+    // Gentle body movement
+    character.position.y =
+        Math.sin(time * 1.5) * 0.025;
+
+
+    // Hands move slightly up and down
+    handMotion.position.y =
+        1.75 + Math.sin(time * 2.5) * 0.045;
+
+
+    // Slight hand rotation
+    handMotion.rotation.z =
+        Math.sin(time * 2.5) * 0.025;
+
+
+    // Character gently leans
+    character.rotation.z =
+        Math.sin(time * 1.1) * 0.015;
+
+
+    // Blink occasionally
+    const blinkTime = time % 4;
+
+    let eyeScale = 1;
+
+    if (blinkTime > 3.85 && blinkTime < 3.95) {
+        eyeScale = 0.12;
+    }
+
+    leftEye.scale.y = 0.12 * eyeScale;
+    rightEye.scale.y = 0.12 * eyeScale;
+
+
+    renderer.render(scene, camera);
+
+}
+
+animate();
+
+
+/* --------------------------------
+   BUTTON INTERACTIONS
+-------------------------------- */
+
+const response = document.getElementById("response");
+const responseText = document.getElementById("responseText");
+
+document.getElementById("yesButton").addEventListener("click", () => {
+
+    responseText.textContent =
+        "Thank you for considering my application. " +
+        "I would be delighted to tell you more about " +
+        "what I can bring to your team.";
+
+    response.classList.add("show");
+
+    response.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+});
+
+document.getElementById("maybeButton").addEventListener("click", () => {
+
+    responseText.textContent =
+        "Of course! I would love the chance to show you " +
+        "my experience, curiosity and motivation. " +
+        "My CV is just below.";
+
+    response.classList.add("show");
+
+    response.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+});
+
+</script>
 
 </body>
-
 </html>
