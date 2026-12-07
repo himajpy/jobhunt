@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ff">
+  <title>A small request | Sude</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#29253b; --muted:#77718a; --purple:#7865d8; --pink:#f4b9d0; --paper:#fff; }
+    * { box-sizing:border-box }
+    body {
+      margin:0; min-height:100vh; display:grid; place-items:center; padding:28px;
+      color:var(--ink); font-family:"DM Sans",sans-serif;
+      background:radial-gradient(circle at 12% 15%,#fce7f0 0,transparent 28%),
+                 radial-gradient(circle at 88% 82%,#e7e3ff 0,transparent 30%),#f7f4ff;
+    }
+    .page { width:min(100%,760px); text-align:center; }
+    .eyebrow { color:var(--purple); font-size:.76rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { margin:12px 0 10px; font:900 clamp(2.2rem,7vw,4.4rem)/1.04 "Nunito",sans-serif; letter-spacing:-.045em; }
+    .intro { max-width:510px; margin:0 auto; color:var(--muted); line-height:1.7; font-size:1.02rem; }
+    .scene { margin:34px auto 22px; width:220px; height:230px; position:relative; display:grid; place-items:center; }
+    .sparkle { position:absolute; color:#b69eea; font-size:24px; animation:twinkle 2s ease-in-out infinite; }
+    .s1 {top:20px;left:12px}.s2 {top:48px;right:5px;animation-delay:.6s}.s3 {bottom:25px;left:18px;animation-delay:1s}
+    .person { position:relative; width:116px; height:170px; animation:bob 2.8s ease-in-out infinite; }
+    .head { position:absolute; top:3px; left:20px; width:76px; height:76px; border-radius:48% 48% 45% 45%; background:#f2c5a7; border:3px solid var(--ink); z-index:2; }
+    .hair { position:absolute; top:-4px; left:15px; width:86px; height:42px; border-radius:50% 50% 28% 25%; background:#4b3547; z-index:3; transform:rotate(-5deg); }
+    .hair:after { content:""; position:absolute; right:2px; top:20px; width:27px; height:42px; background:#4b3547; border-radius:0 0 70% 20%; transform:rotate(-9deg); }
+    .ear { position:absolute; top:34px; width:14px; height:20px; border:3px solid var(--ink); background:#f2c5a7; border-radius:50%; }
+    .ear.left {left:13px}.ear.right {right:13px}
+    .eye { position:absolute; top:39px; width:5px; height:7px; background:var(--ink); border-radius:50%; z-index:4; }
+    .eye.left {left:39px}.eye.right {right:20px}
+    .blush { position:absolute; top:51px; width:13px; height:7px; border-radius:50%; background:#e99ca7; opacity:.8; z-index:4; }
+    .blush.left {left:27px}.blush.right {right:9px}
+    .smile { position:absolute; left:34px; top:49px; width:12px; height:7px; border-bottom:2px solid var(--ink); border-radius:0 0 50% 50%; z-index:4; }
+    .body { position:absolute; top:74px; left:16px; width:84px; height:75px; background:#9b8be8; border:3px solid var(--ink); border-radius:28px 28px 15px 15px; }
+    .collar {position:absolute;top:0;left:29px;width:20px;height:17px;background:#fff;border:2px solid var(--ink);border-top:0;clip-path:polygon(0 0,100% 0,50% 100%)}
+    .arm {position:absolute;top:88px;width:20px;height:54px;background:#f2c5a7;border:3px solid var(--ink);border-radius:18px;transform-origin:top center}
+    .arm.left {left:3px;transform:rotate(24deg)}
+    .arm.right {right:3px;transform:rotate(-35deg);animation:wave 1.4s ease-in-out infinite}
+    .leg {position:absolute;top:139px;width:22px;height:28px;background:#45405b;border:3px solid var(--ink);border-radius:8px 8px 10px 10px}
+    .leg.left {left:29px}.leg.right {right:29px}
+    .bubble { position:absolute; top:0; right:-72px; padding:10px 13px; background:#fff; border:2px solid var(--ink); border-radius:14px 14px 14px 3px; font-weight:700; font-size:.85rem; transform:rotate(5deg); box-shadow:3px 4px 0 #d8cfee; }
+    .card { background:rgba(255,255,255,.82); border:1px solid #e9e4f5; border-radius:28px; padding:clamp(24px,5vw,42px); box-shadow:0 20px 60px #493d7612; backdrop-filter:blur(8px); }
+    .question { margin:8px 0 22px; font:800 clamp(1.35rem,4vw,1.8rem)/1.25 "Nunito",sans-serif; }
+    .actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+    button, .download { border:0; border-radius:999px; padding:14px 25px; font:700 1rem "DM Sans",sans-serif; cursor:pointer; transition:transform .18s,box-shadow .18s; text-decoration:none; }
+    button:hover,.download:hover { transform:translateY(-2px); box-shadow:0 8px 18px #44366b20; }
+    .yes,.download { color:#fff; background:var(--purple); }
+    .maybe { color:#5f5874; background:#f0edf8; }
+    .response { display:none; margin:22px auto 0; max-width:470px; line-height:1.65; animation:appear .4s ease both; }
+    .response.show {display:block}
+    .download {display:inline-flex;align-items:center;gap:9px;margin-top:14px}
+    .small { margin-top:26px; color:#9892a8; font-size:.78rem; }
+    @keyframes bob {0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    @keyframes wave {0%,100%{transform:rotate(-35deg)}50%{transform:rotate(-72deg)}}
+    @keyframes twinkle {0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+    @keyframes appear {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:480px){.bubble{right:-48px}.scene{transform:scale(.92)}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="eyebrow">A little introduction</div>
+    <h1>Hello, recruiting team.</h1>
+    <p class="intro">I know your inbox is busy, so I made this tiny page to introduce myself in a slightly different way.</p>
+    <div class="scene" aria-label="A small illustrated person waving">
+      <span class="sparkle s1">✦</span><span class="sparkle s2">✧</span><span class="sparkle s3">✦</span>
+      <div class="person">
+        <div class="bubble">Hello!</div>
+        <div class="hair"></div><div class="ear left"></div><div class="ear right"></div>
+        <div class="head"><i class="eye left"></i><i class="eye right"></i><i class="blush left"></i><i class="blush right"></i><i class="smile"></i></div>
+        <div class="body"><div class="collar"></div></div>
+        <div class="arm left"></div><div class="arm right"></div>
+        <div class="leg left"></div><div class="leg right"></div>
+      </div>
+    </div>
+    <section class="card">
+      <div class="eyebrow">One small question</div>
+      <p class="question">Would you give me the opportunity to work with your team?</p>
+      <div class="actions" id="actions">
+        <button class="yes" id="yesButton">Yes, let's talk!</button>
+        <button class="maybe" id="maybeButton">Tell me more first</button>
+      </div>
+      <div class="response" id="response" aria-live="polite">
+        <p id="responseText">Thank you for considering my application. I would be delighted to tell you more about what I can bring to your team.</p>
+        <a class="download" href="cv.pdf" download>↓&nbsp; Download my CV</a>
+      </div>
+    </section>
+    <p class="small">Thoughtfully made, with a little courage and a lot of enthusiasm.</p>
+  </main>
+  <script>
+    const response = document.getElementById("response");
+    const responseText = document.getElementById("responseText");
+    document.getElementById("yesButton").addEventListener("click", () => {
+      responseText.textContent = "Thank you for considering my application. I would be delighted to tell you more about what I can bring to your team.";
+      response.classList.add("show");
+      response.scrollIntoView({behavior:"smooth",block:"nearest"});
+    });
+    document.getElementById("maybeButton").addEventListener("click", () => {
+      responseText.textContent = "Of course. I would love the chance to show you my experience, curiosity and motivation. My CV is just below.";
+      response.classList.add("show");
+      response.scrollIntoView({behavior:"smooth",block:"nearest"});
+    });
+  </script>
+</body>
+</html>
